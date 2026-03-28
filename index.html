@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Neighborhood Guide — 14th & U Street NW</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f3ec;
+    --ink: #1a1712;
+    --rust: #b84c2b;
+    --gold: #c8963e;
+    --slate: #4a4640;
+    --muted: #8a8278;
+    --rule: #d4cfc8;
+    --section-bg: #f0ebe2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .masthead {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 64px 40px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px);
+  }
+
+  .masthead-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .masthead h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .masthead-sub {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: var(--gold);
+    opacity: 0.9;
+  }
+
+  .masthead-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--rust);
+    margin: 28px auto 0;
+  }
+
+  nav {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,243,236,0.6);
+    text-decoration: none;
+    padding: 16px 18px;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav a:hover { color: var(--gold); border-bottom-color: var(--rust); }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+
+  section { padding: 64px 0 48px; border-bottom: 1px solid var(--rule); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+
+  .narrative p { font-size: 18px; line-height: 1.85; color: var(--ink); margin-bottom: 22px; font-weight: 300; }
+  .narrative p:last-child { margin-bottom: 0; }
+  .narrative strong { font-weight: 600; color: var(--ink); }
+
+  .callout {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 28px 32px;
+    margin: 36px 0;
+    border-left: 4px solid var(--rust);
+  }
+
+  .callout p { font-size: 16px; line-height: 1.7; font-weight: 300; color: rgba(247,243,236,0.88); }
+
+  .entries { display: flex; flex-direction: column; gap: 0; }
+
+  .entry { padding: 32px 0; border-bottom: 1px solid var(--rule); }
+  .entry:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .entry-header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+
+  .entry-name { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 700; color: var(--ink); }
+  .entry-address { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
+  .entry-body { font-size: 16px; line-height: 1.75; color: var(--slate); }
+
+  .entry-note {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--section-bg);
+    border-left: 3px solid var(--gold);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--slate);
+    font-style: italic;
+  }
+
+  .entry-hours { margin-top: 8px; font-family: 'DM Mono', monospace; font-size: 11.5px; color: var(--muted); letter-spacing: 0.03em; }
+
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--rust);
+    color: white;
+    padding: 3px 8px;
+    margin-left: 8px;
+    vertical-align: middle;
+    position: relative;
+    top: -2px;
+  }
+
+  .park-card { background: var(--section-bg); padding: 36px; border: 1px solid var(--rule); }
+  .park-card .entry-name { font-size: 22px; margin-bottom: 6px; display: block; }
+  .park-card .entry-address { display: block; margin-bottom: 16px; }
+
+  .metro-intro { font-size: 18px; line-height: 1.85; font-weight: 300; margin-bottom: 28px; }
+
+  .destinations { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); margin: 28px 0; border: 1px solid var(--rule); }
+  .destination { background: var(--cream); padding: 20px 24px; }
+  .destination-name { font-family: 'Playfair Display', Georgia, serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .destination-desc { font-size: 13.5px; color: var(--slate); line-height: 1.55; }
+
+  .dupont-block { background: var(--section-bg); border: 1px solid var(--rule); padding: 36px; margin-top: 32px; }
+  .dupont-block h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 700; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+  .dupont-item { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+  .dupont-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .dupont-item-name { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .dupont-item-desc { font-size: 14.5px; color: var(--slate); line-height: 1.65; }
+
+  .transport-note { margin-top: 28px; padding: 20px 24px; background: var(--ink); color: var(--cream); font-size: 15px; line-height: 1.7; }
+  .transport-note strong { color: var(--gold); }
+
+  .grocery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .grocery-card { background: var(--cream); padding: 28px; }
+  .grocery-card .tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); margin-bottom: 8px; }
+  .grocery-card .entry-name { font-size: 18px; margin-bottom: 4px; }
+  .grocery-card .entry-address { display: block; margin-bottom: 12px; }
+  .grocery-card .entry-body { font-size: 14.5px; }
+
+  footer { background: var(--ink); color: rgba(247,243,236,0.5); text-align: center; padding: 40px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; }
+
+  @media (max-width: 640px) {
+    nav { justify-content: flex-start; }
+    .destinations { grid-template-columns: 1fr; }
+    .grocery-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 20px; }
+    section { padding: 48px 0 36px; }
+    .masthead { padding: 48px 24px 40px; }
+    .callout { padding: 20px 22px; }
+    .park-card { padding: 24px; }
+    .dupont-block { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-eyebrow">Wallach Place NW · Washington DC</div>
+  <h1>Your Neighborhood Guide</h1>
+  <div class="masthead-sub">14th &amp; U Street NW</div>
+  <div class="masthead-rule"></div>
+</div>
+
+<nav>
+  <a href="#neighborhood">The Neighborhood</a>
+  <a href="#parks">Parks</a>
+  <a href="#food">Food &amp; Drink</a>
+  <a href="#bars">Beer &amp; Bars</a>
+  <a href="#theater">Theater &amp; Music</a>
+  <a href="#shopping">Shopping</a>
+  <a href="#metro">Getting Around</a>
+  <a href="#grocery">Groceries</a>
+</nav>
+
+<div class="container">
+
+  <section id="neighborhood">
+    <div class="section-label">Where You Are</div>
+    <h2>The Neighborhood</h2>
+    <div class="narrative">
+      <p>Few neighborhoods in Washington DC carry as much history, culture, and energy as the stretch of 14th and U Streets where you're staying. In the early 20th century this corridor was the heart of Black cultural and entertainment life in the entire city — a scene so vibrant it rivaled Harlem, earning the nickname "Black Broadway." Duke Ellington was born here. Ella Fitzgerald, Billie Holiday, Louis Armstrong, Nat King Cole, and Sarah Vaughan performed here. Jazz clubs, theaters, and Black-owned businesses lined these streets at a time when segregation locked Black Washingtonians out of the rest of the city.</p>
+      <p>The 1968 riots following the assassination of Dr. Martin Luther King Jr. devastated this neighborhood, and the scars haven't fully healed. Look no further than directly next door — two houses immediately to the east were burned that night. One has since been rebuilt. The other remains a vacant lot to this day, more than five decades later. This house itself didn't escape unscathed. Charred roof trusses in the attic are a quiet, permanent reminder of how close the fire came.</p>
+      <p>What you're walking around in today is the result of decades of revival — one of the most remarkable urban turnarounds in American history. The theaters have been restored. New restaurants and bars have opened on nearly every block. The music never really stopped.</p>
+      <p>The "Remembering U Street" Historic Signage project embedded fifteen plaques into the sidewalks and buildings along U and 14th Streets marking the sites that shaped this neighborhood. Keep an eye out as you walk — history is literally under your feet.</p>
+    </div>
+    <div class="callout">
+      <p>The <strong>African American Civil War Memorial</strong> stands at the corner of Vermont Ave, 10th St, and U St NW — a 9-foot bronze statue entitled <em>The Spirit of Freedom</em> honoring the 209,145 African-American soldiers who fought for the Union in the Civil War. Directly across the street, the <strong>African American Civil War Museum</strong> traces that history through photographs, artifacts, and exhibits stretching from the Civil War through the Civil Rights movement. Staff can help you search ancestor databases of Black troops and regiments. Free admission, donation suggested. Tue–Sun 10am–5pm.</p>
+    </div>
+  </section>
+
+  <section id="parks">
+    <div class="section-label">Parks</div>
+    <h2>Parks</h2>
+    <div class="park-card">
+      <span class="entry-name">Meridian Hill Park</span>
+      <span class="entry-address">16th St NW between W &amp; Euclid Streets — 10-minute walk · Also known as Malcolm X Park</span>
+      <div class="entry-body">A 12-acre Italian-inspired garden and National Historic Landmark sitting 1.5 miles directly north of the White House. The park features the longest cascading fountain in North America — 13 basins — along with the only female equestrian statue in DC (Joan of Arc, a gift from the women of France to the women of America), and statues of Dante and President Buchanan. On Sunday afternoons the park hosts a drum circle that has been a neighborhood tradition since the 1960s, drawing drummers and dancers of all backgrounds from across the city. Free, open during daylight hours.</div>
+      <div class="entry-note">Fountain repairs are underway in 2026. The upper park, lawn, and drum circle are fully accessible.</div>
+    </div>
+  </section>
+
+  <section id="food">
+    <div class="section-label">Restaurants</div>
+    <h2>Food &amp; Drink</h2>
+    <div class="entries">
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Ben's Chili Bowl</span>
+          <span class="entry-address">1213 U Street NW</span>
+        </div>
+        <div class="entry-body">The most iconic restaurant on U Street, open since 1958. Famous for the half-smoke — a grilled pork-and-beef sausage with chili, mustard, and onions on a steamed bun. Ben's stayed open through the 1968 riots, feeding both protesters and police. It has hosted everyone from MLK to Barack Obama.</div>
+        <div class="entry-hours">Mon–Thu &amp; Sun 11am–11pm · Fri–Sat 11am–4am</div>
+        <div class="entry-note">The original location underwent its first major renovation in over 60 years in late 2025. If you find it temporarily closed, the active location is directly across the street at 1208 U St NW — same food, same family.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Le Diplomate</span>
+          <span class="entry-address">1601 14th St NW</span>
+        </div>
+        <div class="entry-body">When restaurateur Stephen Starr brought a slice of Paris to 14th Street in 2013, he had an instant classic. Part brasserie, part cafe, part bistro. The bakery items are exceptional, the patio is a people-watching paradise, and the burger Américain is widely considered one of the best in the city. Reservations strongly recommended.</div>
+        <div class="entry-hours">Mon–Thu 11:30am–11pm · Fri 11:30am–midnight · Sat 9:30am–midnight · Sun 9:30am–11pm</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Maydan <span class="badge">Michelin</span></span>
+          <span class="entry-address">1346 Florida Ave NW — tucked down an alley off 14th</span>
+        </div>
+        <div class="entry-body">One of DC's most celebrated restaurants. Walk through a heavy wooden door into a space where whole lamb shoulders smoke overhead, pita bakes in clay ovens, and vegetables char over an oak-fired open hearth. The shared-plates menu draws from the cuisines of the Middle East, North Africa, and the Mediterranean. A communal feast you won't forget. Reservations released on a rolling 21-day basis.</div>
+        <div class="entry-hours">Daily 5–11pm</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Bresca <span class="badge">Michelin ★</span></span>
+          <span class="entry-address">1906 14th St NW</span>
+        </div>
+        <div class="entry-body">Michelin-starred contemporary French bistro by chef Ryan Ratino. Creative, seasonal, and inventive — think foie gras reimagined as PB&amp;J, sea urchin linguine with truffles, and pastrami beets with whipped feta. Small, warm, and genuinely exceptional.</div>
+        <div class="entry-hours">Wed–Thu 5:30–9:30pm · Fri–Sat 5–10pm · Sun 5–9:30pm · Closed Mon–Tue</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Pearl Dive Oyster Palace</span>
+          <span class="entry-address">1612 14th St NW</span>
+        </div>
+        <div class="entry-body">A Gulf-style bar with sustainable American seafood. Start with oysters, then try the gumbos, po' boys, or grilled fish.</div>
+        <div class="entry-hours">Mon/Wed/Thu 4–10pm · Fri 11am–11pm · Sat 11am–11pm · Sun 11am–10pm</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Barcelona Wine Bar</span>
+          <span class="entry-address">1622 14th St NW</span>
+        </div>
+        <div class="entry-body">Award-winning tapas bar with one of the largest Spanish wine programs in the US. Fire pit patio, heat lamps, and a kitchen that stays open late.</div>
+        <div class="entry-hours">Mon–Tue 4pm–midnight · Wed–Thu 4pm–1am · Fri 2pm–2am · Sat 11am–2am · Sun 11am–midnight</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Gypsy Kitchen</span>
+          <span class="entry-address">1825 14th St NW</span>
+        </div>
+        <div class="entry-body">An eclectic Mediterranean-inspired dining room and rooftop, pulling flavors from Spain, Greece, Lebanon, Morocco, and Israel. Richly patterned rugs, Moorish tiles, and rooftop city views. Great for groups.</div>
+        <div class="entry-hours">Mon–Wed 4–10pm · Thu–Fri 4–11pm · Sat 11am–11pm · Sun 11am–10pm</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Ted's Bulletin</span>
+          <span class="entry-address">1818 14th St NW</span>
+        </div>
+        <div class="entry-body">A neighborhood staple great for any meal of the day. Known for house-made Pop-Tarts, creative cocktail milkshakes, all-day breakfast, and solid American comfort food. Casual and family-friendly.</div>
+        <div class="entry-hours">Mon–Thu 7am–10pm · Fri–Sat 7am–11pm · Sun 7am–10pm</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Busboys and Poets</span>
+          <span class="entry-address">2021 14th St NW</span>
+        </div>
+        <div class="entry-body">Restaurant, bar, bookstore, and event space in one. Named after Langston Hughes, who worked as a busboy before becoming one of America's most celebrated poets. A gathering place for artists, activists, and the community since 2005. Freshly renovated in 2024.</div>
+        <div class="entry-hours">Mon–Thu 8am–10pm · Fri 8am–11pm · Sat–Sun 9am–11pm</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Florida Avenue Grill</span>
+          <span class="entry-address">1100 Florida Ave NW</span>
+        </div>
+        <div class="entry-body">Open since 1944 — the oldest soul food restaurant in the world. Classic Southern breakfast and lunch: grits, half-smokes, cornbread, hash browns. Walls lined with photos of famous fans.</div>
+        <div class="entry-hours">Tue–Sun 8am–4pm · Closed Mondays</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">"Little Ethiopia"</span>
+          <span class="entry-address">U Street east of 9th St NW</span>
+        </div>
+        <div class="entry-body">On the eastern end of U Street, a cluster of authentic Ethiopian restaurants has thrived for decades. Try Dukem or Etete for a traditional injera experience — communal eating around a shared platter.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Saturday Farmers Market</span>
+          <span class="entry-address">14th &amp; U St NW · Every Saturday</span>
+        </div>
+        <div class="entry-body">Fresh produce and local vendors at the Reeves Center plaza every Saturday morning.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="bars">
+    <div class="section-label">Beer &amp; Bars</div>
+    <h2>Beer Gardens &amp; Bars</h2>
+    <div class="entries">
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Garden District</span>
+          <span class="entry-address">1801 14th St NW — corner of 14th &amp; S</span>
+        </div>
+        <div class="entry-body">A beloved beer garden and BBQ joint open since 2011. Fence-enclosed picnic tables on prime 14th Street. BBQ sandwiches — brisket, pulled pork, fried chicken — with sides like mac and cheese, coleslaw, and onion rings, served with German and American craft beers by the liter.</div>
+        <div class="entry-hours">Mon–Thu 5pm–11pm · Fri–Sat noon–midnight · Sun noon–10pm</div>
+        <div class="entry-note">Seasonal. Closes in cold weather and when they run out of BBQ — check their website on weekday visits.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Aslin Beer Company</span>
+          <span class="entry-address">1740 14th St NW — kitty corner from Garden District</span>
+        </div>
+        <div class="entry-body">The 211-seat indoor/outdoor taproom opens at 8am with a full coffee bar, then transitions to craft beer all day. In winter they set up outdoor igloos for year-round drinking. Order food delivery to your table from Chicken + Whiskey and Doi Moi next door. Dog friendly.</div>
+        <div class="entry-hours">Mon–Thu 8am–10pm · Fri–Sat 8am–midnight · Sun 8am–9pm</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">ChurchKey</span>
+          <span class="entry-address">1337 14th St NW, 2nd floor</span>
+        </div>
+        <div class="entry-body">A serious, award-winning indoor craft beer bar and one of the best on the East Coast. 50 temperature-controlled draft lines, cask ales, side-pull lagers, and nearly 500 hand-selected bottles and cans from around the globe, organized by flavor profile. Food from the Birch &amp; Barley kitchen downstairs includes wood-fired pizzas.</div>
+        <div class="entry-hours">Mon–Thu 4pm–1am · Fri 4pm–2am · Sat noon–2am · Sun noon–1am</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="theater">
+    <div class="section-label">Theater &amp; Live Music</div>
+    <h2>Theater &amp; Live Music</h2>
+    <div class="narrative" style="margin-bottom:32px;">
+      <p>This stretch of 14th and U Streets is DC's Theater District — world-class venues within walking distance of each other, spanning theater, jazz, indie rock, comedy, and dance.</p>
+    </div>
+    <div class="entries">
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Studio Theatre</span>
+          <span class="entry-address">1501 14th St NW</span>
+        </div>
+        <div class="entry-body">One of DC's most acclaimed mid-size theater companies, presenting contemporary drama, comedy, and improv year-round. Washington Improv Theater has been in residency here for nearly two decades.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Lincoln Theatre</span>
+          <span class="entry-address">1215 U Street NW</span>
+        </div>
+        <div class="entry-body">Built in 1922, a cultural landmark where Duke Ellington, Ella Fitzgerald, Billie Holiday, Nat King Cole, and Louis Armstrong all performed. Dave Chappelle filmed his 2000 HBO special <em>Killin' Them Softly</em> on this stage. Today it hosts a full calendar of concerts, comedy, and film. Right next door to Ben's Chili Bowl.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Howard Theatre</span>
+          <span class="entry-address">620 T Street NW</span>
+        </div>
+        <div class="entry-body">One of the anchors of the original Black Broadway era, restored and reopened in 2012 after a 30-year closure. Live music, dance parties, and a wide variety of performances.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">9:30 Club</span>
+          <span class="entry-address">815 V Street NW</span>
+        </div>
+        <div class="entry-body">Voted Nightclub of the Year by Pollstar 13 times — the most of any club in history. The building was once a music club owned by Duke Ellington. R.E.M., Nirvana, Red Hot Chili Peppers, and Smashing Pumpkins all played here before they were famous. One of the premier mid-size venues in the country.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Black Cat</span>
+          <span class="entry-address">1811 14th St NW</span>
+        </div>
+        <div class="entry-body">Founded in 1993, partially owned by Foo Fighters' Dave Grohl. Two stages hosting shows across genres. Full bar and pool room.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">U Street Music Hall</span>
+          <span class="entry-address">1115 U Street NW</span>
+        </div>
+        <div class="entry-body">Beloved basement dance club and concert venue known for its exceptional sound system. Popular for electronic and indie shows.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">The Atlantis</span>
+          <span class="entry-address">2047 9th Street NW</span>
+        </div>
+        <div class="entry-body">Opened in 2023 by the same team as 9:30 Club, with a rooftop bar. Great for smaller, intimate shows.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="shopping">
+    <div class="section-label">Shopping</div>
+    <h2>Shopping</h2>
+    <div class="entries">
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Salt &amp; Sundry</span>
+          <span class="entry-address">1625 14th St NW</span>
+        </div>
+        <div class="entry-body">A curated home and lifestyle boutique featuring goods from over 200 independent makers, with 180+ women-owned brands. Great for locally made gifts, kitchen goods, and decor. Dogs welcome.</div>
+        <div class="entry-hours">Mon–Sat 11am–7pm · Sun 11am–6pm</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">GoodWood</span>
+          <span class="entry-address">1428 U St NW</span>
+        </div>
+        <div class="entry-body">Open since 1994, this 3,000 square-foot neighborhood institution is packed with 19th-century antiques, mid-century modern furniture, vintage clothing, handmade shoes, and one of DC's only niche perfume counters. A true neighborhood original.</div>
+        <div class="entry-hours">Daily noon–6pm</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Treasury Vintage</span>
+          <span class="entry-address">1843 14th St NW</span>
+        </div>
+        <div class="entry-body">A well-curated vintage clothing boutique at 14th and T Streets. Classic and contemporary designer finds alongside carefully selected second-hand pieces.</div>
+        <div class="entry-hours">Mon–Sat noon–7pm · Sun noon–6pm</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Joint Custody</span>
+          <span class="entry-address">1530 U St NW</span>
+        </div>
+        <div class="entry-body">A haven for music lovers and vintage clothing enthusiasts on U Street. The vinyl record collection is genuinely exceptional — spanning rock, soul, jazz, and funk — alongside vintage band tees and clothing ranging from the 1930s through the 1980s.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-name">Current Boutique</span>
+          <span class="entry-address">14th Street NW</span>
+        </div>
+        <div class="entry-body">Pre-loved designer clothing for men and women. A treasure trove of classic and contemporary designer finds with a few new pieces mixed in. One of DC's go-to consignment spots.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="metro">
+    <div class="section-label">Getting Around</div>
+    <h2>Getting Around</h2>
+    <p class="metro-intro">You genuinely do not need your car here. Everything in this guide is walkable, and for anything beyond the neighborhood, the Metro handles it effortlessly. The <strong>U Street Metro Station</strong> (Green Line) is less than a half block from your door. Hop on and within minutes you're at the <strong>National Mall</strong> — home to the Smithsonian Institution's collection of incredible free museums, the Washington Monument, Lincoln Memorial, Vietnam Veterans Memorial, and the US Capitol.</p>
+
+    <div class="destinations">
+      <div class="destination">
+        <div class="destination-name">Smithsonian Museums</div>
+        <div class="destination-desc">National Museum of African American History &amp; Culture, Air &amp; Space, Natural History, American History — all free</div>
+      </div>
+      <div class="destination">
+        <div class="destination-name">National Monuments</div>
+        <div class="destination-desc">Washington Monument, Lincoln Memorial, Vietnam Veterans Memorial, US Capitol</div>
+      </div>
+      <div class="destination">
+        <div class="destination-name">Gallery Place / Chinatown</div>
+        <div class="destination-desc">National Portrait Gallery, Capital One Arena</div>
+      </div>
+      <div class="destination">
+        <div class="destination-name">L'Enfant Plaza</div>
+        <div class="destination-desc">Transfer hub giving access to the entire Metro system</div>
+      </div>
+    </div>
+
+    <p style="font-size:16px; color:var(--slate); line-height:1.75; margin-bottom:32px;">And that's just the beginning. Beyond the Mall there's Georgetown, the Kennedy Center, Capitol Hill, Adams Morgan, the National Zoo, and an entire world of things to discover that we couldn't possibly fit on one page. The Metro makes all of it accessible without a single traffic headache or parking nightmare.</p>
+
+    <div class="dupont-block">
+      <h3>One Stop South — Dupont Circle</h3>
+      <div class="dupont-item">
+        <div class="dupont-item-name">The Phillips Collection · 1600 21st St NW</div>
+        <div class="dupont-item-desc">One of the finest small art museums in the country, with works by Cézanne, Van Gogh, Picasso, and Renoir in an intimate, beautifully curated setting. Free on weekdays.</div>
+      </div>
+      <div class="dupont-item">
+        <div class="dupont-item-name">Woodrow Wilson House · 2340 S St NW</div>
+        <div class="dupont-item-desc">The preserved home where President Wilson spent his final years. Open for tours.</div>
+      </div>
+      <div class="dupont-item">
+        <div class="dupont-item-name">Embassy Row · Massachusetts Ave NW</div>
+        <div class="dupont-item-desc">A free self-guided architectural walk past dozens of ornate foreign embassy buildings. Many host open cultural events throughout the year.</div>
+      </div>
+      <div class="dupont-item">
+        <div class="dupont-item-name">The Neighborhood Itself</div>
+        <div class="dupont-item-desc">Excellent restaurants, sidewalk cafes, wine bars, and a beloved Sunday farmers market right at the circle.</div>
+      </div>
+    </div>
+
+    <div class="transport-note">
+      <strong>Uber and Lyft are typically 2–3 minutes away</strong> in this neighborhood at virtually any hour. Capital Bikeshare docks are also right outside the Metro station.
+    </div>
+
+  </section>
+
+  <section id="grocery">
+    <div class="section-label">Essentials</div>
+    <h2>Grocery Stores</h2>
+    <div class="grocery-grid">
+
+      <div class="grocery-card">
+        <div class="tag">On Your Block</div>
+        <div class="entry-name">Trader Joe's</div>
+        <span class="entry-address">1914 14th St NW</span>
+        <div class="entry-body">Steps away. Full selection of produce, meat, prepared foods, wine, cheese, and flowers at excellent prices. Gets crowded evenings and weekends — early mornings are your best bet.</div>
+        <div class="entry-hours" style="margin-top:10px; font-family:'DM Mono',monospace; font-size:11px; color:var(--muted);">Daily 9am–9pm</div>
+      </div>
+
+      <div class="grocery-card">
+        <div class="tag">8-Minute Walk</div>
+        <div class="entry-name">Whole Foods Market</div>
+        <span class="entry-address">1440 P St NW</span>
+        <div class="entry-body">Full-service with a hot bar, salad bar, and prepared foods. Amazon Prime members get additional discounts.</div>
+        <div class="entry-hours" style="margin-top:10px; font-family:'DM Mono',monospace; font-size:11px; color:var(--muted);">Daily 7am–10pm</div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  All listings verified as of March 2026 &nbsp;·&nbsp; Enjoy your stay
+</footer>
+
+</body>
+</html>
